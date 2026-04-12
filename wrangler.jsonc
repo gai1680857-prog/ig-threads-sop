@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ghs-threads-sop",
+  "name": "ig-threads-sop",
   "compatibility_date": "2026-04-12",
   "observability": {
     "enabled": true
