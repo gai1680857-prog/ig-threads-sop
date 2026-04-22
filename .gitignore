@@ -1,2 +1,32 @@
-.wrangler
-node_modules
+# Cloudflare
+.wrangler/
+.dev.vars
+
+# Node
+node_modules/
+*.log
+npm-debug.log*
+
+# 環境變數
+.env
+.env.local
+.env.*.local
+
+# 系統 / 編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# 設計原始檔
+*.psd
+*.ai
+*.sketch
+*.fig
+*.aep
+
+# 暫存 / 輸出
+dist/
+build/
+.cache/
