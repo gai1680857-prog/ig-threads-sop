@@ -168,9 +168,6 @@
   border: 1px dashed var(--border2);
   background: var(--glass2);
   color: var(--text2);
-}
-.ad-slot::before {
-  content: '廣告區';
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 2px;
