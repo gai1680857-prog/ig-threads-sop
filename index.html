@@ -5,211 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GHS 養號 SOP — Instagram + Threads 完整指南</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --primary: #FF6B35;
-  --primary-light: #FF8C5A;
-  --accent: #00D4AA;
-  --accent-light: #33DFBE;
-  --purple: #8B5CF6;
-  --blue: #3B82F6;
-  --yellow: #FFC107;
-  --red: #EF4444;
-  --bg0: #08080A;
-  --bg1: #0F0F12;
-  --bg2: #161619;
-  --bg3: #1E1E22;
-  --bg4: #252529;
-  --text0: #F5F5F7;
-  --text1: #A0A0AB;
-  --text2: #66666F;
-  --border: rgba(255,255,255,.06);
-  --border2: rgba(255,255,255,.12);
-  --glow-primary: rgba(255,107,53,.35);
-  --glow-accent: rgba(0,212,170,.25);
-  --glass: rgba(255,255,255,.03);
-  --glass2: rgba(255,255,255,.06);
-}
-[data-theme="light"] {
-  --bg0: #F5F5F7; --bg1: #FFFFFF; --bg2: #F0F0F3; --bg3: #E5E5EA; --bg4: #D5D5DC;
-  --text0: #1A1A1F; --text1: #666670; --text2: #9999A3;
-  --border: rgba(0,0,0,.06); --border2: rgba(0,0,0,.12);
-  --glass: rgba(0,0,0,.02); --glass2: rgba(0,0,0,.05);
-  --glow-primary: rgba(255,107,53,.15); --glow-accent: rgba(0,212,170,.12);
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  font-family:'Noto Sans TC',sans-serif; background:var(--bg0); color:var(--text0);
-  line-height:1.7; min-height:100vh; overflow-x:hidden;
-}
-.particles {
-  position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(ellipse 800px 600px at 20% 20%, rgba(255,107,53,.06), transparent),
-    radial-gradient(ellipse 600px 500px at 80% 80%, rgba(0,212,170,.05), transparent);
-}
-.theme-toggle {
-  position:fixed; top:20px; right:20px; z-index:1000;
-  width:48px; height:48px; border-radius:50%;
-  background:var(--glass2); backdrop-filter:blur(20px);
-  border:1px solid var(--border2); cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px; transition:all .3s;
-}
-.theme-toggle:hover { transform:scale(1.1); box-shadow:0 0 20px var(--glow-primary); }
-.nav {
-  position:fixed; top:0; left:0; right:0; z-index:900;
-  backdrop-filter:blur(24px); background:rgba(15,15,18,.75);
-  border-bottom:1px solid var(--border); transition:all .3s;
-}
-[data-theme="light"] .nav { background:rgba(255,255,255,.8); }
-.nav-inner {
-  max-width:1100px; margin:0 auto; padding:0 24px;
-  display:flex; align-items:center; height:56px; gap:4px;
-  overflow-x:auto; -webkit-overflow-scrolling:touch;
-}
-.nav-brand {
-  font-family:'Orbitron',sans-serif; font-weight:700;
-  font-size:14px; color:var(--primary); margin-right:16px;
-  letter-spacing:1px; flex-shrink:0;
-}
-.nav-tab {
-  padding:8px 14px; border-radius:8px; font-size:12px;
-  font-weight:500; color:var(--text1); cursor:pointer;
-  transition:all .25s; border:none; background:none;
-  white-space:nowrap; flex-shrink:0;
-}
-.nav-tab:hover { color:var(--text0); background:var(--glass2); }
-.nav-tab.active { color:var(--primary); background:rgba(255,107,53,.1); }
-.main { max-width:1100px; margin:0 auto; padding:80px 24px 60px; position:relative; z-index:1; }
-.hero { text-align:center; margin-bottom:48px; }
-.hero-badge {
-  display:inline-block; padding:6px 16px; border-radius:100px;
-  background:var(--glass2); border:1px solid var(--border2);
-  font-size:11px; font-weight:500; color:var(--accent);
-  letter-spacing:2px; text-transform:uppercase; margin-bottom:20px;
-}
-.hero h1 {
-  font-family:'Orbitron',sans-serif; font-size:clamp(26px,5vw,42px);
-  font-weight:800; line-height:1.2; margin-bottom:12px;
-  background:linear-gradient(135deg, var(--primary), var(--accent));
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
-.hero p { font-size:15px; color:var(--text1); max-width:640px; margin:0 auto; }
-.tab-content { display:none; }
-.tab-content.active { display:block; animation:fadeUp .4s ease; }
-@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
-.section-label { font-size:11px; font-weight:600; letter-spacing:3px; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
-.section-title { font-family:'Orbitron',sans-serif; font-size:22px; font-weight:700; color:var(--text0); margin-bottom:8px; }
-.section-desc { font-size:14px; color:var(--text1); margin-bottom:32px; }
-.card {
-  background:var(--glass2); backdrop-filter:blur(12px);
-  border:1px solid var(--border2); border-radius:16px;
-  padding:28px; margin-bottom:20px; transition:all .3s;
-}
-.card:hover { border-color:rgba(255,107,53,.2); box-shadow:0 8px 32px rgba(0,0,0,.3); }
-.card-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
-.card-icon {
-  width:44px; height:44px; border-radius:12px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px; flex-shrink:0;
-}
-.card-icon.ig { background:linear-gradient(135deg,#833AB4,#FD1D1D,#F77737); color:#fff; }
-.card-icon.threads { background:linear-gradient(135deg,#333,#000); color:#fff; }
-[data-theme="light"] .card-icon.threads { background:linear-gradient(135deg,#333,#111); }
-.card-icon.tool { background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.2)); border:1px solid rgba(59,130,246,.3); }
-.card-icon.warn { background:rgba(255,193,7,.15); border:1px solid rgba(255,193,7,.3); }
-.card-icon.risk { background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.3); }
-.card-icon.principle { background:linear-gradient(135deg,rgba(255,107,53,.15),rgba(0,212,170,.15)); border:1px solid rgba(255,107,53,.3); }
-.card-label { font-size:17px; font-weight:700; color:var(--text0); }
-.card-sub { font-size:12px; color:var(--text2); margin-top:2px; }
-.tbl { width:100%; border-collapse:collapse; margin:16px 0; }
-.tbl th { text-align:left; padding:10px 14px; font-size:11px; font-weight:600; letter-spacing:1px; color:var(--text2); text-transform:uppercase; border-bottom:1px solid var(--border2); }
-.tbl td { padding:12px 14px; font-size:13px; color:var(--text1); border-bottom:1px solid var(--border); vertical-align:top; }
-.tbl tr:hover td { background:var(--glass); }
-.tag { display:inline-block; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:600; line-height:1.6; }
-.tag-orange { background:rgba(255,107,53,.15); color:var(--primary); }
-.tag-teal { background:rgba(0,212,170,.12); color:var(--accent); }
-.tag-purple { background:rgba(139,92,246,.12); color:var(--purple); }
-.tag-blue { background:rgba(59,130,246,.12); color:var(--blue); }
-.tag-yellow { background:rgba(255,193,7,.12); color:var(--yellow); }
-.tag-red { background:rgba(239,68,68,.12); color:var(--red); }
-.code-block {
-  background:var(--bg2); border:1px solid var(--border2); border-radius:10px;
-  padding:16px 20px; margin:12px 0; font-family:'JetBrains Mono',monospace;
-  font-size:12px; color:var(--accent); line-height:1.8; overflow-x:auto; white-space:pre-wrap;
-}
-.flow { display:flex; flex-direction:column; gap:0; margin:20px 0; }
-.flow-step { display:flex; align-items:flex-start; gap:16px; padding:14px 0; position:relative; }
-.flow-step::before { content:''; position:absolute; left:19px; top:50px; bottom:0; width:2px; background:var(--border2); }
-.flow-step:last-child::before { display:none; }
-.flow-num {
-  width:40px; height:40px; border-radius:50%; background:var(--glass2);
-  border:2px solid var(--primary); display:flex; align-items:center; justify-content:center;
-  font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; color:var(--primary);
-  flex-shrink:0; position:relative; z-index:1;
-}
-.flow-body { flex:1; }
-.flow-title { font-size:14px; font-weight:700; color:var(--text0); margin-bottom:4px; }
-.flow-desc { font-size:13px; color:var(--text1); line-height:1.6; }
-.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
-.stat-card { background:var(--glass2); border:1px solid var(--border); border-radius:12px; padding:20px; text-align:center; }
-.stat-val { font-family:'Orbitron',sans-serif; font-size:28px; font-weight:800; margin-bottom:4px; }
-.stat-val.orange { color:var(--primary); }
-.stat-val.teal { color:var(--accent); }
-.stat-val.purple { color:var(--purple); }
-.stat-lbl { font-size:12px; color:var(--text2); }
-.divider { height:1px; background:var(--border2); margin:40px 0; }
-.compare-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0; }
-.compare-col { background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:20px; }
-.compare-col h4 { font-size:14px; font-weight:700; margin-bottom:12px; }
-.check-list { list-style:none; padding:0; }
-.check-list li { padding:8px 0; font-size:13px; color:var(--text1); display:flex; align-items:flex-start; gap:10px; }
-.check-list li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; margin-top:7px; }
-.check-list.red li::before { background:var(--red); }
-.warn-box { background:rgba(239,68,68,.06); border:1px solid rgba(239,68,68,.2); border-radius:12px; padding:20px; margin:16px 0; }
-.warn-box .warn-title { font-size:14px; font-weight:700; color:var(--red); margin-bottom:8px; }
-.warn-box p { font-size:13px; color:var(--text1); line-height:1.7; }
-.tip-box { background:rgba(0,212,170,.06); border:1px solid rgba(0,212,170,.2); border-radius:12px; padding:20px; margin:16px 0; }
-.tip-box .tip-title { font-size:14px; font-weight:700; color:var(--accent); margin-bottom:8px; }
-.tip-box p { font-size:13px; color:var(--text1); line-height:1.7; }
-.info-box { background:rgba(59,130,246,.06); border:1px solid rgba(59,130,246,.2); border-radius:12px; padding:20px; margin:16px 0; }
-.info-box .info-title { font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px; }
-.info-box p { font-size:13px; color:var(--text1); line-height:1.7; }
-.phase-card {
-  background:var(--glass); border:1px solid var(--border2); border-radius:14px;
-  padding:24px; margin-bottom:16px; position:relative;
-  border-left:4px solid var(--border2); transition:all .3s;
-}
-.phase-card:hover { border-left-color:var(--primary); }
-.phase-card.p1 { border-left-color:var(--red); }
-.phase-card.p2 { border-left-color:var(--yellow); }
-.phase-card.p3 { border-left-color:var(--primary); }
-.phase-card.p4 { border-left-color:var(--blue); }
-.phase-card.p5 { border-left-color:var(--accent); }
-.phase-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
-.phase-badge { padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:1px; }
-.phase-badge.p1 { background:rgba(239,68,68,.15); color:var(--red); }
-.phase-badge.p2 { background:rgba(255,193,7,.15); color:var(--yellow); }
-.phase-badge.p3 { background:rgba(255,107,53,.15); color:var(--primary); }
-.phase-badge.p4 { background:rgba(59,130,246,.15); color:var(--blue); }
-.phase-badge.p5 { background:rgba(0,212,170,.15); color:var(--accent); }
-.phase-name { font-size:16px; font-weight:700; color:var(--text0); }
-.phase-time { font-size:12px; color:var(--text2); margin-left:auto; font-family:'JetBrains Mono',monospace; }
-.phase-goal { margin-top:14px; padding:12px 16px; background:var(--glass2); border-radius:8px; font-size:12px; color:var(--text2); }
-.phase-goal strong { color:var(--accent); }
-.script-id { font-family:'JetBrains Mono',monospace; font-size:11px; padding:2px 8px; border-radius:4px; background:var(--glass2); color:var(--text2); }
-@media (max-width:768px) {
-  .grid-2,.grid-3,.compare-row { grid-template-columns:1fr; }
-  .main { padding:72px 16px 40px; }
-  .card { padding:20px; }
-  .hero h1 { font-size:24px; }
-  .nav-tab { font-size:11px; padding:6px 10px; }
-  .phase-time { margin-left:0; }
-}
-</style>
+<!-- TODO: 申請通過後取消註解，並把 ca-pub-XXXXXXXXXXXXXXXX 換成你的 publisher ID（可參考 .env.example 的 ADSENSE_PUBLISHER_ID） -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
 </head>
 <body>
 <div class="particles"></div>
@@ -227,14 +30,17 @@ body {
 </div></nav>
 
 <div class="main">
-<div class="hero">
+<div class="hero animate-on-scroll">
   <div class="hero-badge">AdsPower + AI Automation</div>
   <h1>IG + Threads 養號 SOP</h1>
   <p>從帳號建立到矩陣變現，模擬真實用戶行為的系統化養號完整指南</p>
 </div>
 
+<!-- AD SLOT: 頁首下方 -->
+<div class="ad-slot" aria-label="廣告區（頁首下方）">廣告區</div>
+
 <!-- OVERVIEW -->
-<div class="tab-content active" id="tab-overview">
+<div class="tab-content active animate-on-scroll" id="tab-overview">
   <div class="section-label">Overview</div>
   <div class="section-title">養號策略全景</div>
   <div class="section-desc">IG 和 Threads 共用 AdsPower 指紋瀏覽器環境，但養號邏輯不同。建議養號週期 30-45 天。</div>
@@ -275,7 +81,7 @@ body {
 </div>
 
 <!-- PRINCIPLES -->
-<div class="tab-content" id="tab-principles">
+<div class="tab-content animate-on-scroll" id="tab-principles">
   <div class="section-label">Core Principles</div>
   <div class="section-title">核心原則</div>
   <div class="section-desc">養號核心：讓每個帳號在 IG 看來都是獨立的、有血有肉的真人。</div>
@@ -334,7 +140,7 @@ body {
 </div>
 
 <!-- IG PHASES -->
-<div class="tab-content" id="tab-ig-phases">
+<div class="tab-content animate-on-scroll" id="tab-ig-phases">
   <div class="section-label">Instagram Phases</div>
   <div class="section-title">IG 養號五階段</div>
   <div class="section-desc">從潛水觀察到穩定變現的漸進式養號。嚴格遵守每階段行為限制，21 天法則是底線。</div>
@@ -425,8 +231,11 @@ body {
   </div>
 </div>
 
+<!-- AD SLOT: 內容中段 -->
+<div class="ad-slot" aria-label="廣告區（內容中段）">廣告區</div>
+
 <!-- IG SCRIPTS -->
-<div class="tab-content" id="tab-ig-scripts">
+<div class="tab-content animate-on-scroll" id="tab-ig-scripts">
   <div class="section-label">AdsPower RPA</div>
   <div class="section-title">IG 自動化腳本</div>
   <div class="section-desc">AdsPower 腳本商店兩支 RPA 腳本，搭配養號階段使用。環境需預先登入 IG。</div>
@@ -502,7 +311,7 @@ body {
 </div>
 
 <!-- THREADS -->
-<div class="tab-content" id="tab-threads">
+<div class="tab-content animate-on-scroll" id="tab-threads">
   <div class="section-label">Threads</div>
   <div class="section-title">Threads 養號系統</div>
   <div class="section-desc">10 帳號 AdsPower 環境 + Node.js 管理後台 + ToAPIs AI 自動產文</div>
@@ -558,7 +367,7 @@ body {
 </div>
 
 <!-- CONTENT -->
-<div class="tab-content" id="tab-content">
+<div class="tab-content animate-on-scroll" id="tab-content">
   <div class="section-label">Content Strategy</div>
   <div class="section-title">內容與互動策略</div>
   <div class="section-desc">內容是帳號的靈魂。從養號期就用高品質內容注入生命，不是養空殼。</div>
@@ -614,7 +423,7 @@ body {
 </div>
 
 <!-- RISKS -->
-<div class="tab-content" id="tab-risks">
+<div class="tab-content animate-on-scroll" id="tab-risks">
   <div class="section-label">Risk Management</div>
   <div class="section-title">風控守則</div>
   <div class="section-desc">養號最大敵人是封號。遵守安全紅線和監控機制。</div>
@@ -680,7 +489,7 @@ body {
 </div>
 
 <!-- TOOLS -->
-<div class="tab-content" id="tab-tools">
+<div class="tab-content animate-on-scroll" id="tab-tools">
   <div class="section-label">Infrastructure</div>
   <div class="section-title">工具配置</div>
 
@@ -719,24 +528,13 @@ SDK: OpenAI (不是 Anthropic SDK)</div>
   </div>
 </div>
 
+<!-- AD SLOT: 頁尾上方 -->
+<div class="ad-slot" aria-label="廣告區（頁尾上方）">廣告區</div>
+
 </div>
 
-<script>
-document.querySelectorAll('.nav-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
-function toggleTheme() {
-  const html = document.documentElement;
-  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', next);
-  document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
-}
-</script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+
 </body>
 </html>

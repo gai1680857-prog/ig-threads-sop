@@ -1,0 +1,6 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Noto Sans TC',sans-serif; background:var(--bg0); color:var(--text0);
+  line-height:1.7; min-height:100vh; overflow-x:hidden;
+}
